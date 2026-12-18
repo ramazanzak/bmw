@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>M-Werk · Запчасти BMW</title>
+  <meta name="description" content="Запчасти BMW: тормозные системы M Carbon, кованые диски, турбонаддув, подвеска и карбон. Каталог с 3D-фото, подбор по VIN и кузову." />
+  <meta name="theme-color" content="#0B0B0B" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=7" />
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="chromeL" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffffff" />
+        <stop offset="0.5" stop-color="#d9d9d9" />
+        <stop offset="1" stop-color="#6b6b6b" />
+      </linearGradient>
+      <linearGradient id="goldRing" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f0d898" />
+        <stop offset="0.5" stop-color="#d4b06a" />
+        <stop offset="1" stop-color="#a8833f" />
+      </linearGradient>
+      <linearGradient id="partG" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#6b6b6b" />
+        <stop offset="0.55" stop-color="#333333" />
+        <stop offset="1" stop-color="#1a1a1a" />
+      </linearGradient>
+    </defs>
+
+    <!-- Geometric BMW-inspired Propeller Roundel Emblem -->
+    <symbol id="bmwbadge" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="90" fill="none" stroke="url(#goldRing)" stroke-width="5" />
+      <circle cx="100" cy="100" r="66" fill="#121212" stroke="url(#chromeL)" stroke-width="2.5" />
+      <path d="M100 100 L100 38 A62 62 0 0 1 162 100 Z" fill="url(#chromeL)" opacity="0.9" />
+      <path d="M100 100 L100 162 A62 62 0 0 1 38 100 Z" fill="url(#chromeL)" opacity="0.9" />
+      <path d="M100 100 L38 100 A62 62 0 0 1 100 38 Z" fill="#1f2924" />
+      <path d="M100 100 L162 100 A62 62 0 0 1 100 162 Z" fill="#1f2924" />
+      <circle cx="100" cy="100" r="62" fill="none" stroke="url(#goldRing)" stroke-width="2" />
+    </symbol>
+
+    <symbol id="p-rotor" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="44" fill="url(#partG)" />
+      <circle cx="50" cy="50" r="20" fill="#141414" />
+      <circle cx="50" cy="50" r="10" fill="#2b2b2b" />
+    </symbol>
+    <symbol id="p-nut" viewBox="0 0 100 100">
+      <path fill-rule="evenodd" fill="url(#partG)" d="M50 6 88 28v44L50 94 12 72V28Z M50 32a18 18 0 1 0 .01 0Z" />
+    </symbol>
+    <symbol id="p-gear" viewBox="0 0 100 100">
+      <path fill-rule="evenodd" fill="url(#partG)" d="M44 4h12l2 12 9 4 10-7 8 8-7 10 4 9 12 2v12l-12 2-4 9 7 10-8 8-10-7-9 4-2 12H44l-2-12-9-4-10 7-8-8 7-10-4-9-12-2V44l12-2 4-9-7-10 8-8 10 7 9-4Z M50 34a16 16 0 1 0 .01 0Z" />
+    </symbol>
+  </svg>
+
+  <header>
+    <div class="wrap top">
+      <div class="brand">
+        <b>M-WERK</b>
+        <small>BMW · Запчасти</small>
+      </div>
+      <button id="cartToggle" class="cart-btn" type="button" title="Корзина" aria-label="Открыть корзину">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="8" cy="21" r="1"></circle>
+          <circle cx="19" cy="21" r="1"></circle>
+          <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+        </svg>
+        <span id="cartCount" class="cart-count" hidden>0</span>
+      </button>
+    </div>
+
+    <nav class="wrap" aria-label="Разделы">
+      <div class="seg" id="seg">
+        <span class="ind" id="ind"></span>
+        <a href="#how" data-s="how">Как купить</a>
+        <a href="#catalog" data-s="catalog">Каталог</a>
+        <a href="#vin" data-s="vin">Подбор</a>
+        <a href="#why" data-s="why">Почему мы</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="floaters" id="floaters" aria-hidden="true"></div>
+
+  <main>
+    <!-- Cinema Hero -->
+    <section class="hero" id="top">
+      <div class="hero-bg">
+        <div class="hero-car-stage hero-car-stage--square">
+          <img src="assets/bmw-hero-full.png" alt="Тёмная BMW M3 в дрифте" fetchpriority="high" />
+        </div>
+      </div>
+      <div class="hero-shade"></div>
+
+      <div class="wrap hero-in">
+        <div class="hero-top">
+          <div class="kicker">BMW · Оригинал и M Performance</div>
+          <h1 class="h1a">Запчасти<br /><span>BMW M-Werk</span></h1>
+        </div>
+
+        <div class="hero-bottom">
+          <p class="h1b">Наличие и цены —<br />смотрите сами.</p>
+          <div class="cta">
+            <a class="btn btn-gold" href="#catalog">Каталог</a>
+            <a class="btn btn-ghost" href="#vin">Подбор по VIN</a>
+            <a class="btn btn-ghost" href="delivery.html">Доставка и оплата</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Scroll Spotlight Reveal -->
+    <section class="reveal" id="reveal" aria-hidden="true">
+      <div class="reveal-pin">
+        <img class="spot" src="assets/spot.jpg" alt="" />
+        <div class="ghost-big">BMW M</div>
+        <svg class="emblem" viewBox="0 0 200 200"><use href="#bmwbadge" /></svg>
+        <div class="reveal-txt">
+          <b>Оригинал · M Performance · Под заказ</b>
+          <span>Каждая деталь — под ваш VIN</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 Steps -->
+    <section id="how">
+      <div class="wrap">
+        <div class="sec-h" data-ghost="3 ШАГА">
+          <div class="num">01 — КАК ЗАКАЗАТЬ</div>
+          <h2>Три шага до детали</h2>
+        </div>
+
+        <div class="steps">
+          <div class="step frame">
+            <span class="n">1</span>
+            <b>Найдите деталь в каталоге</b>
+            <span>3D-фото, OEM-номер, цена и наличие на одном экране.</span>
+          </div>
+          <div class="step frame">
+            <span class="n">2</span>
+            <b>Нужна редкая? Отправьте VIN</b>
+            <span>Подберём деталь по комплектации вашего кузова BMW.</span>
+          </div>
+          <div class="step frame">
+            <span class="n">3</span>
+            <b>Оформите заказ в корзине</b>
+            <span>Быстрая сборка заказа из наличия или поставка под заказ.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Visual Catalog -->
+    <section id="catalog">
+      <div class="wrap">
+        <div class="sec-h" data-ghost="КАТАЛОГ">
+          <div class="num">02 — КАТАЛОГ</div>
+          <h2>Что есть у нас</h2>
+          <p>Нажмите на фото детали для крупного просмотра или добавьте в корзину.</p>
+        </div>
+
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input id="q" type="search" placeholder="Поиск: M Carbon, 826M, турбина, G82, OEM…" autocomplete="off" />
+        </div>
+
+        <div class="filter-rows">
+          <div class="cats" id="cats"></div>
+          <div class="cats" id="chassisTabs"></div>
+        </div>
+
+        <div class="grid" id="grid"></div>
+
+        <div class="cat-more frame">
+          <p><b>Не нашли нужную позицию?</b> В каталоге показана часть склада. Оставьте VIN и фото детали — подберём под заказ.</p>
+          <a class="btn btn-gold" href="#vin">Подобрать по VIN</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 VIN & Photo Selection -->
+    <section id="vin">
+      <div class="wrap vin-wrap">
+        <div class="sec-h" data-ghost="VIN">
+          <div class="num">03 — ПОДБОР</div>
+          <h2>Подбор по <span class="gold">VIN и фото</span></h2>
+          <p>Укажите кузов, VIN и приложите фото детали — подберём точный OEM-артикул без ошибок.</p>
+        </div>
+
+        <div class="vin frame">
+          <form id="vinForm">
+            <div class="row2">
+              <label>Модель / кузов<input name="model" placeholder="BMW M4 G82" /></label>
+              <label>Год<input name="year" inputmode="numeric" placeholder="2023" /></label>
+            </div>
+            <label>VIN (17 символов)<input name="vin" maxlength="17" autocapitalize="characters" placeholder="WBS31AZ000…" /></label>
+            <label>Какая деталь нужна<textarea name="part" placeholder="Например: передний карбоновый сплиттер или колодки M Carbon"></textarea></label>
+
+            <label class="up">
+              <input type="file" name="photo" accept="image/*" multiple />
+              <div class="up-h">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
+                  <circle cx="12" cy="13" r="3.5" />
+                </svg>
+                <div>
+                  <b>Прикрепите фото детали</b><br />
+                  <span>Нажмите, чтобы выбрать изображение — так подбор максимально точный.</span>
+                </div>
+              </div>
+              <div class="thumbs" id="thumbs"></div>
+            </label>
+
+            <button class="btn btn-gold" type="submit">Отправить заявку на подбор</button>
+            <div id="vinOk" class="vin-ok" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Why Us -->
+    <section id="why">
+      <div class="wrap">
+        <div class="sec-h" data-ghost="M·WERK">
+          <div class="num">04 — ПОЧЕМУ МЫ</div>
+          <h2>Знаем BMW до винтика</h2>
+        </div>
+
+        <div class="why">
+          <div class="it frame">
+            <div class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 3v9l7.5 4.5M12 12l-7.5 4.5" />
+              </svg>
+            </div>
+            <b>Специализация на BMW</b>
+            <span>Узлы от F-серии до свежих G80, G82 и G05.</span>
+          </div>
+
+          <div class="it frame">
+            <div class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="6" width="18" height="12" rx="2" />
+                <path d="M7 10h4M7 14h7" />
+              </svg>
+            </div>
+            <b>Проверка по VIN</b>
+            <span>Сверяем совместимость с комплектацией завода.</span>
+          </div>
+
+          <div class="it frame">
+            <div class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 12h16M12 4v16" />
+                <circle cx="12" cy="12" r="9" />
+              </svg>
+            </div>
+            <b>Оригинал и M Performance</b>
+            <span>Проверенные детали BMW AG, Brembo, Akrapovič и Sachs.</span>
+          </div>
+
+          <div class="it frame">
+            <div class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" />
+                <circle cx="7" cy="17.5" r="1.8" />
+                <circle cx="17" cy="17.5" r="1.8" />
+              </svg>
+            </div>
+            <b>Быстрая отгрузка</b>
+            <span>Позиции со склада готовы к выдаче в день заказа.</span>
+          </div>
+
+          <div class="it frame wide">
+            <div class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M14 4 20 10l-9 9H5v-6z" />
+                <circle cx="15" cy="9" r="1.3" />
+              </svg>
+            </div>
+            <b>Без лишних замен</b>
+            <span>Подскажем отдельный узел или ремкомплект, если менять всё целиком не нужно.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© M-Werk · Запчасти BMW · Демо-витрина</footer>
+
+  <!-- Lightbox Modal -->
+  <div class="gal" id="gal" role="dialog" aria-modal="true" hidden>
+    <div class="gal-top">
+      <b id="galName"></b>
+      <button class="gal-x" id="galX" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <div class="gal-body">
+      <img id="galImg" src="" alt="" />
+    </div>
+    <div class="gal-bot">
+      <div class="gal-meta">
+        <span id="galFits" class="mono"></span>
+        <span id="galPrice" class="gold"></span>
+      </div>
+      <button class="btn btn-gold" id="galAddBtn" type="button">Добавить в корзину</button>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Корзина заказа" hidden>
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-title">Корзина</div>
+        <div class="drawer-sub">Подбор OEM-деталей</div>
+      </div>
+      <button class="icon-close" id="cartClose" type="button" aria-label="Закрыть корзину">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div class="drawer-total-row">
+        <span>Итого</span>
+        <span class="drawer-total" id="cartTotal">0 ₽</span>
+      </div>
+      <button class="btn btn-gold" style="width:100%" type="button" id="checkoutBtn">Оформить заказ</button>
+      <p class="checkout-msg" id="checkoutMsg" hidden></p>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
