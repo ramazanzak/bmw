@@ -1514,3 +1514,27 @@ footer {
 .hero-bg:has(.hero-car-stage--square)::after {
   content: none;
 }
+
+.team { padding: 64px 0; }
+.team h2 { margin: 8px 0 32px; }
+.team-grid, .team-report ul { display: grid; gap: 16px; }
+.team-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.team-card, .team-report, .team-report li {
+  padding: 20px;
+  background: var(--bg1);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+.team-card h3 { margin: 16px 0 4px; }
+.team-card p, .team-report p { margin-top: 8px; color: var(--soft); }
+.team-report { margin-top: 28px; }
+.team-report ul { margin-top: 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; }
+.team-report li { display: grid; gap: 5px; background: var(--bg0); }
+.team-report li span { overflow-wrap: anywhere; font-size: .85rem; color: var(--soft); }
+.team-report small { color: var(--positive); }
+@media (max-width: 960px) {
+  .team-grid, .team-report ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .team-grid, .team-report ul { grid-template-columns: 1fr; }
+}
