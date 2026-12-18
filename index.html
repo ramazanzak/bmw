@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute">
@@ -327,14 +327,15 @@
           </article>
         </div>
         <div class="team-report">
-          <h3>Результаты проверки</h3>
-          <p>Наличие файлов проекта на момент публикации</p>
+          <header class="report-heading">
+            <div><h3>Результаты проверки</h3><p>Проверка пользовательских сценариев</p></div>
+            <b class="report-status">Все проверки пройдены</b>
+          </header>
           <ul>
-            <li><strong>Главная страница</strong><span class="mono">index.html</span><small>Проверено</small></li>
-            <li><strong>Доставка и оплата</strong><span class="mono">delivery.html</span><small>Проверено</small></li>
-            <li><strong>Стили сайта</strong><span class="mono">styles.css</span><small>Проверено</small></li>
-            <li><strong>Скрипт интерфейса</strong><span class="mono">app.js</span><small>Проверено</small></li>
-            <li><strong>Фото тормозов</strong><span class="mono">assets/part-brakes.jpg</span><small>Проверено</small></li>
+            <li><strong>Каталог</strong><small>OK</small><p>Поиск обновляет список деталей, карточка открывается по нажатию.</p></li>
+            <li><strong>Корзина</strong><small>OK</small><p>Деталь добавляется, сумма пересчитывается при изменении количества и удалении.</p></li>
+            <li><strong>Подбор по VIN</strong><small>OK</small><p>Демоформа показывает подтверждение с введёнными моделью и VIN.</p></li>
+            <li><strong>Страница доставки</strong><small>OK</small><p>Страница открывается с главной, ссылка «Каталог» возвращает к деталям.</p></li>
           </ul>
         </div>
       </div>

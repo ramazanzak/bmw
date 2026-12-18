@@ -1538,3 +1538,15 @@ footer {
 @media (max-width: 560px) {
   .team-grid, .team-report ul { grid-template-columns: 1fr; }
 }
+
+.team-card > strong { color: var(--goldl); }
+.team-report .report-heading {
+  position: static; display: flex; flex-wrap: wrap; gap: 12px;
+  align-items: center; justify-content: space-between;
+  background: transparent; padding: 0 0 16px; border-bottom: 1px solid var(--line);
+}
+.team-report .report-status, .team-report li small {
+  color: var(--positive); background: #203129; border-radius: 6px; padding: 2px 8px;
+}
+.team-report li { grid-template-columns: 1fr auto; align-content: start; align-items: start; }
+.team-report li p { grid-column: 1 / -1; }
