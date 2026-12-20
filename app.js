@@ -174,6 +174,7 @@
     ).join('');
   }
 
+  /* Адам — поиск, фильтрация и вывод карточек каталога. */
   function renderGrid() {
     const ql = state.q.trim().toLowerCase();
     const list = PRODUCTS.filter((p) => {
@@ -225,6 +226,7 @@
       (more > 0 ? `<button class="btn btn-gold more" type="button" id="moreBtn">Показать ещё · ${more}</button>` : '');
   }
 
+  /* Адам — добавление деталей и изменение количества в корзине. */
   function addToCart(id, btnEl) {
     const p = PRODUCTS.find((x) => x.id === id);
     if (!p) return;
@@ -244,6 +246,7 @@
     }
   }
 
+  /* Адам — обновление корзины и пересчёт суммы. Джабраил — ручная проверка суммы. */
   function renderCart() {
     const count = state.cart.reduce((a, i) => a + i.qty, 0);
     const total = state.cart.reduce((a, i) => a + i.price * i.qty, 0);
@@ -396,6 +399,7 @@
     els.vinForm.photo.value = '';
   });
 
+  /* Адам — подтверждение демозаявки. Джабраил — сверка модели и VIN. */
   els.vinForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const model = els.vinForm.model.value.trim() || 'BMW';
